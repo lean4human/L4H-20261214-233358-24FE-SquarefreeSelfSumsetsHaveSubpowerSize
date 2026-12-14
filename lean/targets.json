@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "1682732c9f9d174421611903fa7f9f812e6272574b959e678ad8c3b4554526eb",
       "source": {
-        "revision": "1463a23c191a86cef9d0ae15fdde94ebd09cf343",
+        "revision": "9127ec53a0c3a412ee9256c5278371cd3dbba01d",
         "path": "README.md",
-        "sha256": "39b14dca601f6dce6ad8f847e9113862c9bbb8153977807e6962fc525e158382",
+        "sha256": "57f474af30a5fe38f85e9cbd621db52e4bc2c6fb0dc2db236f5f64d262cbbc4c",
         "authors": [
           "Paul Erdős",
           "András Sárközy"
