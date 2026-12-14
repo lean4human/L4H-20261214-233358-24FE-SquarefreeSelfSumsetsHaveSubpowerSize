@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1682732c9f9d174421611903fa7f9f812e6272574b959e678ad8c3b4554526eb",
-      "source": {
-        "revision": "9127ec53a0c3a412ee9256c5278371cd3dbba01d",
-        "path": "README.md",
-        "sha256": "57f474af30a5fe38f85e9cbd621db52e4bc2c6fb0dc2db236f5f64d262cbbc4c",
-        "authors": [
-          "Paul Erdős",
-          "András Sárközy"
-        ],
-        "locator": "Printed p. 117, section 1, first proposed replacement for the upper bound in equation (2), for every positive exponent.",
-        "prior_credit": "Erdős and Sárközy proved a logarithmic lower bound and an upper bound of three quarters power times a logarithm in their 1987 paper. Sergei V. Konyagin improved both bounds in 2004, in Theorem 1 and Theorem 3. Skyler Niedzielski formalized the two 1987 bounds in Palomar entry 000059, version 1. The cited bounds leave the conjectured growth condition unresolved."
-      },
       "reading": {
         "en": {
           "statement": "Consider the bound\n\n$$f(N)<N^{\\varepsilon}.$$\n\nFor every real $\\varepsilon>0$, is there an integer threshold $N_0\\ge2$ such that this bound holds for all integers $N\\ge N_0$?",
@@ -36,7 +23,44 @@
           "title": "厄尔德什与萨尔科齐关于无平方因子和集的任意正幂上界猜想（厄尔德什第 1109 题）",
           "value": "该极值衡量有限区间内能同时满足所有两两和均无平方因子的整数数目。猜想要求把上界的正指数降到任意小。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "在 Lean 中 N=0 时区间为空，最大基数为 0。N=1 时 {1} 合格，最大基数为 1。增长命题从某个 N₀≥2 起判定。",
+        "correspondence": {
+          "conclusion": "冻结稿第 5–9 和 35–39 行与 Target.lean 第 9–11 行均要求每个 ε>0 对应整数阈值，且此后严格满足 f(N)<N^ε。",
+          "correspondence": "最大基数可达到，故对全部合格集合给出同一严格上界与对 f(N) 给出该上界等价。原文严格阈值可在自然数上换成包含阈值。",
+          "definitions": "冻结稿第 17 和 43 行与 Target.lean 第 4–8 行一致。令 f(N) 为合格有限子集的最大基数，空集给出 0，所有候选基数至多为 N。",
+          "hypotheses": "每个 A 均由 1 至 N 的整数组成，且每个有序对 a,a′∈A 的和均无平方因子。允许 a=a′。",
+          "reviewer": "site-review-r3OjFSUaIF1Tuw0G41tuBDrSWuuiyzeJLc_S_loA0AE",
+          "scope": "冻结命题完整覆盖式（2）后第一项猜想。第二项对数幂、印刷第 117–118 页的两集合问题及索引的一般估计请求均为独立范围。",
+          "source_statement": "ErSa87 印刷第 117 页第 1 节，原始定义及式（2）后第一项 N^ε 猜想。Erdős Problems 1109 的题面重述了同一项次幂问法。"
+        },
+        "dependencies": "静态核读 Mathlib 中有限自然数区间、有限集基数、自然数上确界、Squarefree 和 Real.rpow 的数学意义。题仓 elaboration 和 CI 属于后续验证。",
+        "domains": "N 和阈值取自然数，ε 和幂取实数，候选基数取自然数后嵌入实数比较。闭整数区间从 1 到 N。",
+        "evidence": {
+          "audit_sha256": "2869de723f567e4f67908a8fce5341edbee61c6e8fff784f4dbf981e7e7ffb8f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e96290f381afbd0dfb2d66782f124da7c294477bf0fb76d0c2e098c31aa634fa"
+        },
+        "nonvacuity": "空集对每个 N 都合格。N≥1 时 {1} 的自和 2 无平方因子。任意阈值 N₀≥2 以后都有无穷多个自然数。",
+        "preparer": "site-publication-9127ec53a0c3a412ee9256c5278371cd3dbba01d",
+        "reviewer": "site-review-r3OjFSUaIF1Tuw0G41tuBDrSWuuiyzeJLc_S_loA0AE",
+        "source_sha256": "57f474af30a5fe38f85e9cbd621db52e4bc2c6fb0dc2db236f5f64d262cbbc4c",
+        "target_digest": "1682732c9f9d174421611903fa7f9f812e6272574b959e678ad8c3b4554526eb"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy"
+        ],
+        "locator": "Printed p. 117, section 1, first proposed replacement for the upper bound in equation (2), for every positive exponent.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Sárközy proved a logarithmic lower bound and an upper bound of three quarters power times a logarithm in their 1987 paper. Sergei V. Konyagin improved both bounds in 2004, in Theorem 1 and Theorem 3. Skyler Niedzielski formalized the two 1987 bounds in Palomar entry 000059, version 1. The cited bounds leave the conjectured growth condition unresolved.",
+        "revision": "9127ec53a0c3a412ee9256c5278371cd3dbba01d",
+        "sha256": "57f474af30a5fe38f85e9cbd621db52e4bc2c6fb0dc2db236f5f64d262cbbc4c"
+      },
+      "state": "ready",
+      "target_digest": "1682732c9f9d174421611903fa7f9f812e6272574b959e678ad8c3b4554526eb"
     }
   }
 }
