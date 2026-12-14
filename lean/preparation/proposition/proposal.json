@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $N$, take subsets $A\\subseteq[1,N]\\cap\\mathbb{N}$",
+      "id": "integer-interval",
+      "lean_fragment": "A ⊆ Finset.Icc 1 N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every element of $A+A=\\{a+a'\\mid a,a'\\in A\\}$ is squarefree. The condition includes the sums $2a$ for $a\\in A$.",
+      "id": "squarefree-self-sums",
+      "lean_fragment": "(∀ a ∈ A, ∀ a' ∈ A, Squarefree (a + a'))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $f(N)$ as the supremum of the possible cardinalities $|A|$. The empty set is admissible, and all admissible sets lie in a finite interval, so some admissible set has size $f(N)$.",
+      "id": "attained-extremum",
+      "lean_fragment": "let f : ℕ → ℕ := fun N =>\n  sSup {k : ℕ | ∃ A : Finset ℕ,\n    A ⊆ Finset.Icc 1 N ∧\n    (∀ a ∈ A, ∀ a' ∈ A, Squarefree (a + a')) ∧\n    A.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $\\varepsilon>0$, is there an integer threshold $N_0\\ge2$ such that this bound holds for all integers $N\\ge N_0$?",
+      "id": "eventual-quantifiers",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  ∃ N₀ : ℕ, 2 ≤ N₀ ∧\n    ∀ N : ℕ, N₀ ≤ N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f(N)<N^{\\varepsilon}.$$",
+      "id": "strict-power-bound",
+      "lean_fragment": "(f N : ℝ) < Real.rpow (N : ℝ) ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9127ec53a0c3a412ee9256c5278371cd3dbba01d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition defines the attained extremal size over finite subsets and formalizes the first growth conjecture with an eventual strict upper bound for every positive real exponent.",
+      "credit": "Paul Erdős and András Sárközy stated the conjecture in 1987. Sergei V. Konyagin improved both proved bounds in 2004. Skyler Niedzielski formalized the two 1987 bounds in Palomar entry 000059, version 1.",
+      "motivation": "The largest admissible subset of an integer interval measures how restrictive it is to require every sum, including each self-sum, to be squarefree. The conjecture asks whether every positive power eventually bounds that size.",
+      "statement": "Consider the bound\n\n$$f(N)<N^{\\varepsilon}.$$\n\nFor every real $\\varepsilon>0$, is there an integer threshold $N_0\\ge2$ such that this bound holds for all integers $N\\ge N_0$?",
+      "title": "Erdős–Sárközy subpower upper bound conjecture for sets with squarefree sums (Erdős Problem 1109)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 用有限子集定义可达到的最大基数，并以逐个正实指数的最终严格上界表述原刊第一项猜想。",
+      "credit": "Paul Erdős 与 András Sárközy 于 1987 年提出该猜想。Sergei V. Konyagin 于 2004 年改进两个已证界。Skyler Niedzielski 在 Palomar 条目 000059 第 1 版中形式化了 1987 年的两个已证界。",
+      "motivation": "若有限区间中所选整数的所有两两和都无平方因子，所能选取的最大个数衡量这一条件的约束。原刊第一项猜想问每个正幂是否最终都给出严格上界。",
+      "statement": "考虑上界\n\n$$f(N)<N^{\\varepsilon}.$$\n\n对每个实数 $\\varepsilon>0$，是否都存在整数阈值 $N_0\\ge2$，使该上界对所有整数 $N\\ge N_0$ 成立？",
+      "title": "厄尔德什与萨尔科齐关于无平方因子和集的任意正幂上界猜想（厄尔德什第 1109 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-233358-24FE-SquarefreeSelfSumsetsHaveSubpowerSize",
+  "review_scope": {
+    "boundary_cases": "在 Lean 中 N=0 时区间为空，最大基数为 0。N=1 时 {1} 合格，最大基数为 1。增长命题从某个 N₀≥2 起判定。",
+    "correspondence": {
+      "conclusion": "冻结稿第 5–9 和 35–39 行与 Target.lean 第 9–11 行均要求每个 ε>0 对应整数阈值，且此后严格满足 f(N)<N^ε。",
+      "correspondence": "最大基数可达到，故对全部合格集合给出同一严格上界与对 f(N) 给出该上界等价。原文严格阈值可在自然数上换成包含阈值。",
+      "definitions": "冻结稿第 17 和 43 行与 Target.lean 第 4–8 行一致。令 f(N) 为合格有限子集的最大基数，空集给出 0，所有候选基数至多为 N。",
+      "hypotheses": "每个 A 均由 1 至 N 的整数组成，且每个有序对 a,a′∈A 的和均无平方因子。允许 a=a′。",
+      "reviewer": "site-review-r3OjFSUaIF1Tuw0G41tuBDrSWuuiyzeJLc_S_loA0AE",
+      "scope": "冻结命题完整覆盖式（2）后第一项猜想。第二项对数幂、印刷第 117–118 页的两集合问题及索引的一般估计请求均为独立范围。",
+      "source_statement": "ErSa87 印刷第 117 页第 1 节，原始定义及式（2）后第一项 N^ε 猜想。Erdős Problems 1109 的题面重述了同一项次幂问法。"
+    },
+    "dependencies": "静态核读 Mathlib 中有限自然数区间、有限集基数、自然数上确界、Squarefree 和 Real.rpow 的数学意义。题仓 elaboration 和 CI 属于后续验证。",
+    "domains": "N 和阈值取自然数，ε 和幂取实数，候选基数取自然数后嵌入实数比较。闭整数区间从 1 到 N。",
+    "nonvacuity": "空集对每个 N 都合格。N≥1 时 {1} 的自和 2 无平方因子。任意阈值 N₀≥2 以后都有无穷多个自然数。",
+    "preparer": "site-publication-9127ec53a0c3a412ee9256c5278371cd3dbba01d",
+    "reviewer": "site-review-r3OjFSUaIF1Tuw0G41tuBDrSWuuiyzeJLc_S_loA0AE",
+    "source_sha256": "57f474af30a5fe38f85e9cbd621db52e4bc2c6fb0dc2db236f5f64d262cbbc4c",
+    "target_digest": "1682732c9f9d174421611903fa7f9f812e6272574b959e678ad8c3b4554526eb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "András Sárközy"
+    ],
+    "locator": "Printed p. 117, section 1, first proposed replacement for the upper bound in equation (2), for every positive exponent.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Sárközy proved a logarithmic lower bound and an upper bound of three quarters power times a logarithm in their 1987 paper. Sergei V. Konyagin improved both bounds in 2004, in Theorem 1 and Theorem 3. Skyler Niedzielski formalized the two 1987 bounds in Palomar entry 000059, version 1. The cited bounds leave the conjectured growth condition unresolved.",
+    "revision": "9127ec53a0c3a412ee9256c5278371cd3dbba01d",
+    "sha256": "57f474af30a5fe38f85e9cbd621db52e4bc2c6fb0dc2db236f5f64d262cbbc4c"
+  },
+  "source_digest": "57f474af30a5fe38f85e9cbd621db52e4bc2c6fb0dc2db236f5f64d262cbbc4c",
+  "sources": {
+    "README.md": {
+      "sha256": "57f474af30a5fe38f85e9cbd621db52e4bc2c6fb0dc2db236f5f64d262cbbc4c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet f : ℕ → ℕ := fun N =>\n  sSup {k : ℕ | ∃ A : Finset ℕ,\n    A ⊆ Finset.Icc 1 N ∧\n    (∀ a ∈ A, ∀ a' ∈ A, Squarefree (a + a')) ∧\n    A.card = k}\n∀ ε : ℝ, 0 < ε →\n  ∃ N₀ : ℕ, 2 ≤ N₀ ∧\n    ∀ N : ℕ, N₀ ≤ N → (f N : ℝ) < Real.rpow (N : ℝ) ε\n\n)\n",
+    "state": "preparing",
+    "target_digest": "1682732c9f9d174421611903fa7f9f812e6272574b959e678ad8c3b4554526eb"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N=1 时区间仅含 1。Lean 还可定义 N=0 的空区间，最终增长条件仅检验 N≥2。",
+      "clause": "integer-interval",
+      "conclusion": "冻结区间恰对应原刊印刷第 117 页的 {1,2,…,N}，从而维持相同的候选集合范围。",
+      "definitions": "Finset.Icc 1 N 是同时包含两个端点的自然数有限区间，元素恰为满足 1≤a≤N 的自然数。",
+      "dependencies": "使用 Mathlib 自然数的有限闭区间及有限集包含关系，采用原刊的正整数区间端点。",
+      "hypotheses": "候选 A 仅需为该闭区间的有限子集并满足自和无平方因子条件，区间约束与另一项条件合取。",
+      "nonvacuity": "每个区间均含空子集，且每个正 N 的区间含 1，因而候选的范围可具体检验。",
+      "quantifiers": "对每个正整数 N 考察全部合格 A。冻结定义在自然数上取 N 并在目标中逐个量化充分大的 N。",
+      "scope_and_credit": "核对原刊印刷第 117 页第 1 节最初定义、冻结稿第 17 和 43 行，以及 Target.lean 第 6 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对 A={1}，唯一自和为 2，条件成立。对 A={2}，唯一自和为 4，因而该集合被排除。",
+      "clause": "squarefree-self-sums",
+      "conclusion": "逐对要求 Squarefree (a+a′) 与要求 A+A 中每个元素无平方因子等价，两向都由和集定义给出。",
+      "definitions": "点态和集 A+A 包含全部 a+a′，且正整数上的 Squarefree 对应所有素数平方均不整除该整数。",
+      "dependencies": "使用 Mathlib 的自然数加法及 Squarefree。固定上游第 46–48 行以点态有限集加法写同一条件。",
+      "hypotheses": "合格条件既检验两元素之和也检验同一元素与自身之和，冻结条件逐对应用同一无平方因子谓词。",
+      "nonvacuity": "空集的全称条件自动成立，同一条件在 {1} 和 {2} 的自和上得到可区分的结果。",
+      "quantifiers": "Lean 对 a∈A 和 a′∈A 分别全称量化，量词允许 a=a′，正确包含每个对角项。",
+      "scope_and_credit": "原刊印刷第 117 页第 1 节对 a,a′ 均取自同一集合。对应冻结稿第 17 和 43 行及 Target.lean 第 7 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 时唯一候选基数为 0。N=1 时 0 和 1 都可实现，最大元就是 1。",
+      "clause": "attained-extremum",
+      "conclusion": "最大基数 f(N) 对任一合格 A 的基数给出上界，也有合格 A 达到它。全体集合的严格上界可来回转换。",
+      "definitions": "候选基数集合是 {0,…,N} 的非空子集，故有最大元。该最大元等于自然数上确界，并由合格 A 实现。",
+      "dependencies": "借助有限集合基数单调性及非空有界自然数集合的最大元。两条性质足以解释此处的 sSup。",
+      "hypotheses": "空集满足区间包含及自和条件，因此给出 k=0。所有合格 A 都受有限区间约束，故 A.card≤N。",
+      "nonvacuity": "空集保证可行对象存在。正 N 还可由 {1} 实现基数 1，故最大值具有具体的可行见证。",
+      "quantifiers": "固定 N 后，候选自然数 k 须由至少一个合格 A 的基数实现。对全部候选 k 取自然数上确界。",
+      "scope_and_credit": "核对原刊印刷第 117 页第 1 节关于 |A| 的最大规模问法。对应冻结稿第 17 和 43 行及 Target.lean 第 4–8 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ε=0 未被量化条件要求。N=N₀ 属于冻结断言，通过整数阈值平移保留原刊尾段。",
+      "clause": "eventual-quantifiers",
+      "conclusion": "每个 ε 分别取得一个覆盖整个整数尾段的阈值。反向可取原文严格门槛 N₂(ε)=N₀−1。",
+      "definitions": "原文 N>N₂(ε) 与冻结从整数阈值 N₀ 起全称的写法等价。向前可提高阈值并取至少为 2 的整数。",
+      "dependencies": "整数序的离散性和无上界性给出阈值转换。上游第 58–61 行用自然数 atTop 意义的渐近大 O。",
+      "hypotheses": "ε 的唯一数值条件是严格为正。阈值至少为 2，实际接受检验的变量 N 为自然数。",
+      "nonvacuity": "任意有限阈值之后仍有无穷多个 N。命题否定要求某个固定正指数在任意远处都有反例。",
+      "quantifiers": "先任取正实数 ε，再选择依赖 ε 的阈值 N₀，最后要求对所有整数 N≥N₀ 成立。",
+      "scope_and_credit": "对应原刊印刷第 117 页式（2）后第一项括注，冻结稿第 9 和 39 行及 Target.lean 第 9–11 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=1 时 f(1)=1，严格小于 1^ε 会失败。原刊只要求尾段，冻结阈值条件准确保留这种自由。",
+      "clause": "strict-power-bound",
+      "conclusion": "保留式（2）所替换的严格小于关系。上游每个 ε 的大 O 可先用 ε/2 并最终吸收常数得到同一严格式。",
+      "definitions": "左侧为自然数最大基数 f(N) 嵌入实数，右侧 Real.rpow 将正自然数 N 对应的实数作 ε 次幂。",
+      "dependencies": "比较依赖自然数到实数的嵌入及正底数实幂。吸收大 O 常数依赖 N^(ε/2) 随 N 趋于无穷。",
+      "hypotheses": "在不等式适用范围内 N≥2 且 ε>0，因此 N 的实数幂与原文通常的正底数幂意义一致。",
+      "nonvacuity": "例如 {1} 保证 N≥2 时 f(N)≥1。若存在固定 ε>0 在任意远的 N 上 f(N)≥N^ε，即否证该条。",
+      "quantifiers": "严格不等式位于每个 ε 的阈值之后，必须对尾段内每个 N 成立，右侧幂指数始终是该 ε。",
+      "scope_and_credit": "原刊印刷第 117 页式（2）后第一项及冻结稿第 7 和 37 行。目标不等式见 Target.lean 第 11 行。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e96290f381afbd0dfb2d66782f124da7c294477bf0fb76d0c2e098c31aa634fa",
+  "repository": "lean4human/L4H-20261214-233358-24FE-SquarefreeSelfSumsetsHaveSubpowerSize",
+  "reviewer_operation": "site-review-r3OjFSUaIF1Tuw0G41tuBDrSWuuiyzeJLc_S_loA0AE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 117 页先定义有限区间内的单集合自和问题，再问能否把式（2）的严格上界替换为每个正指数的 N^ε，并写明阈值可随 ε 变化。候选基数非空且有限，最大值可达到，所以原问题对所有合格集合的上界与冻结稿对 f(N) 的上界互推。证明目标直接给出第一问的肯定答案。否证目标直接给出某个正指数在任意远处都有合格集合违反上界的否定答案。第二项对数幂和两集合交叉和各有具体独立的量词及对象。",
+  "source_digest": "57f474af30a5fe38f85e9cbd621db52e4bc2c6fb0dc2db236f5f64d262cbbc4c",
+  "target_id": "proposition"
+}
