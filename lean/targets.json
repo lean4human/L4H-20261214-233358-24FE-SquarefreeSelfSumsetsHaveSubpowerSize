@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-233358-24FE-SquarefreeSelfSumsetsHaveSubpowerSize",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1682732c9f9d174421611903fa7f9f812e6272574b959e678ad8c3b4554526eb",
+      "source": {
+        "revision": "1463a23c191a86cef9d0ae15fdde94ebd09cf343",
+        "path": "README.md",
+        "sha256": "39b14dca601f6dce6ad8f847e9113862c9bbb8153977807e6962fc525e158382",
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy"
+        ],
+        "locator": "Printed p. 117, section 1, first proposed replacement for the upper bound in equation (2), for every positive exponent.",
+        "prior_credit": "Erdős and Sárközy proved a logarithmic lower bound and an upper bound of three quarters power times a logarithm in their 1987 paper. Sergei V. Konyagin improved both bounds in 2004, in Theorem 1 and Theorem 3. Skyler Niedzielski formalized the two 1987 bounds in Palomar entry 000059, version 1. The cited bounds leave the conjectured growth condition unresolved."
+      },
+      "reading": {
+        "en": {
+          "statement": "Consider the bound\n\n$$f(N)<N^{\\varepsilon}.$$\n\nFor every real $\\varepsilon>0$, is there an integer threshold $N_0\\ge2$ such that this bound holds for all integers $N\\ge N_0$?",
+          "title": "Erdős–Sárközy subpower upper bound conjecture for sets with squarefree sums (Erdős Problem 1109)",
+          "value": "The extremal size controls how many integers in an interval can have all their pairwise sums squarefree. This conjecture asks whether the upper bound can have arbitrarily small positive exponent."
+        },
+        "zh": {
+          "statement": "考虑上界\n\n$$f(N)<N^{\\varepsilon}.$$\n\n对每个实数 $\\varepsilon>0$，是否都存在整数阈值 $N_0\\ge2$，使该上界对所有整数 $N\\ge N_0$ 成立？",
+          "title": "厄尔德什与萨尔科齐关于无平方因子和集的任意正幂上界猜想（厄尔德什第 1109 题）",
+          "value": "该极值衡量有限区间内能同时满足所有两两和均无平方因子的整数数目。猜想要求把上界的正指数降到任意小。"
+        }
+      }
+    }
+  }
 }
